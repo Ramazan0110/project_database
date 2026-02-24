@@ -1,0 +1,21 @@
+doctype html
+html(lang="ru")
+  head
+    meta(charset="UTF-8")
+    title Todo List
+    link(rel="stylesheet" href="/static/index.css")
+  body
+    h1 Список дел
+
+    form#addForm
+      input#nameInput(type="text" placeholder="Название задачи" required)
+      button(type="submit") Добавить
+
+    ul#itemList
+      each item in items
+        li(data-id=item.id)
+          span= item.name
+          button.editBtn Редактировать
+          button.deleteBtn Удалить
+
+    script(src="/static/index.js")
